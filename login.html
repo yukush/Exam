@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Desk | Вход</title>
+    <meta name="description" content="Войти. Service Desk. Мы важные люди из IT и занимаемся IT-бизнесом.">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <div class="text-center mb-8">
+            <a href="index.html" class="inline-flex items-center space-x-2 text-white hover:text-gray-200">
+                <span class="text-2xl font-bold">Service Desk</span>
+            </a>
+        </div>
+
+        <!-- Форма входа -->
+        <div id="loginFormContainer" class="bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-center mb-6">Вход в систему</h2>
+            
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">
+                        <i class="fas fa-envelope mr-2"></i>Email
+                    </label>
+                    <input type="email" id="loginEmail" required
+                           class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                           placeholder="user@company.com">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">
+                        <i class="fas fa-lock mr-2"></i>Пароль
+                    </label>
+                    <input type="password" id="loginPassword" required
+                           class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                           placeholder="••••••••">
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Войти
+                </button>
+
+                <div class="text-center mt-4">
+                    <button type="button" id="showRegister" class="text-blue-600 hover:underline text-sm">
+                        Нет аккаунта? Зарегистрироваться
+                    </button>
+                    <p class="mt-2">
+                        <a href="index.html" class="text-blue-600 hover:underline text-sm">
+                            <i class="fas fa-arrow-left mr-2"></i>На главную
+                        </a>
+                    </p>
+                </div>
+            </form>
+
+            <!-- Демо доступ -->
+            <div class="mt-6 pt-6 border-t">
+                <p class="text-sm text-gray-600 text-center mb-2">Демо доступ:</p>
+                <p class="text-sm text-gray-600 text-center">admin@test.com / 123456</p>
+            </div>
+        </div>
+
+        <!-- Форма регистрации -->
+        <div id="registerFormContainer" class="bg-white rounded-lg shadow-lg p-8 hidden">
+            <h2 class="text-2xl font-bold text-center mb-6">Регистрация</h2>
+            
+            <form id="registerForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">
+                        <i class="fas fa-user mr-2"></i>Имя
+                    </label>
+                    <input type="text" id="registerName" required
+                           class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                           placeholder="Ваше имя">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">
+                        <i class="fas fa-envelope mr-2"></i>Email
+                    </label>
+                    <input type="email" id="registerEmail" required
+                           class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                           placeholder="user@company.com">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">
+                        <i class="fas fa-lock mr-2"></i>Пароль
+                    </label>
+                    <input type="password" id="registerPassword" required minlength="6"
+                           class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                           placeholder="Минимум 6 символов">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">
+                        <i class="fas fa-user-tag mr-2"></i>Роль
+                    </label>
+                    <select id="registerRole" required
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">Выберите роль</option>
+                        <option value="user">Пользователь</option>
+                        <option value="specialist">Специалист</option>
+                        <option value="admin">Администратор</option>
+                    </select>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-green-600 text-white py-2 rounded-lg font-medium hover:bg-green-700 transition">
+                    <i class="fas fa-user-plus mr-2"></i>Зарегистрироваться
+                </button>
+
+                <div class="text-center mt-4">
+                    <button type="button" id="showLogin" class="text-blue-600 hover:underline text-sm">
+                        Уже есть аккаунт? Войти
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db } from './firebase-app.js';
+        import { 
+            signInWithEmailAndPassword, 
+            createUserWithEmailAndPassword 
+        } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+        import { doc, setDoc } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const showRegister = document.getElementById('showRegister');
+            const showLogin = document.getElementById('showLogin');
+            const loginContainer = document.getElementById('loginFormContainer');
+            const registerContainer = document.getElementById('registerFormContainer');
+
+            // Переключение между формами
+            showRegister.addEventListener('click', () => {
+                loginContainer.classList.add('hidden');
+                registerContainer.classList.remove('hidden');
+            });
+
+            showLogin.addEventListener('click', () => {
+                registerContainer.classList.add('hidden');
+                loginContainer.classList.remove('hidden');
+            });
+
+            // Обработка входа
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+
+                try {
+                    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                    console.log('Успешный вход:', userCredential.user);
+                    window.location.href = 'dashboard.html';
+                } catch (error) {
+                    showError('loginForm', 'Ошибка входа: ' + error.message);
+                }
+            });
+
+            // Обработка регистрации
+            registerForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                const role = document.getElementById('registerRole').value;
+
+                // Валидация пароля
+                if (password.length < 6) {
+                    showError('registerForm', 'Пароль должен быть не менее 6 символов');
+                    return;
+                }
+
+                try {
+                    // Создание пользователя в Firebase Auth
+                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                    const user = userCredential.user;
+
+                    // Сохранение дополнительных данных в Firestore
+                    await setDoc(doc(db, 'users', user.uid), {
+                        name: name,
+                        email: email,
+                        role: role,
+                        createdAt: new Date().toISOString()
+                    });
+
+                    // Успешная регистрация - переключаем на форму входа
+                    registerContainer.classList.add('hidden');
+                    loginContainer.classList.remove('hidden');
+                    
+                    // Показываем сообщение об успехе
+                    showSuccess('Регистрация успешна! Теперь вы можете войти в систему.');
+                    
+                    // Очищаем форму
+                    registerForm.reset();
+                    
+                } catch (error) {
+                    showError('registerForm', 'Ошибка регистрации: ' + getErrorMessage(error.code));
+                }
+            });
+        });
+
+        // Вспомогательные функции
+        function showError(formId, message) {
+            const form = document.getElementById(formId);
+            let errorDiv = form.querySelector('.error-message');
+            
+            if (!errorDiv) {
+                errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message mt-4 p-3 text-sm text-red-700 bg-red-100 rounded-lg';
+                form.appendChild(errorDiv);
+            }
+            
+            errorDiv.textContent = message;
+            
+            // скрываем через 5 секунд
+            setTimeout(() => {
+                if (errorDiv.parentNode === form) {
+                    errorDiv.remove();
+                }
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            const container = document.getElementById('loginFormContainer');
+            let successDiv = container.querySelector('.success-message');
+            
+            if (!successDiv) {
+                successDiv = document.createElement('div');
+                successDiv.className = 'success-message mt-4 p-3 text-sm text-green-700 bg-green-100 rounded-lg';
+                container.insertBefore(successDiv, container.firstChild);
+            }
+            
+            successDiv.textContent = message;
+            
+            // скрываем через 5 секунд
+            setTimeout(() => {
+                if (successDiv.parentNode === container) {
+                    successDiv.remove();
+                }
+            }, 5000);
+        }
+
+        function getErrorMessage(errorCode) {
+            const errorMessages = {
+                'auth/email-already-in-use': 'Этот email уже используется',
+                'auth/invalid-email': 'Неверный формат email',
+                'auth/operation-not-allowed': 'Операция не разрешена',
+                'auth/weak-password': 'Пароль слишком слабый',
+                'auth/user-disabled': 'Аккаунт заблокирован',
+                'auth/user-not-found': 'Пользователь не найден',
+                'auth/wrong-password': 'Неверный пароль'
+            };
+            
+            return errorMessages[errorCode] || 'Произошла ошибка. Попробуйте еще раз';
+        }
+    </script>
+</body>
+</html>

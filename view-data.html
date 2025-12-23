@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Desk | Просмотр данных</title>
+    <meta name="description" content="Просмотр данных. Service Desk. Мы важные люди из IT и занимаемся IT-бизнесом.">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Навигация -->
+    <nav class="bg-white shadow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <span class="font-bold text-gray-900">Service Desk</span>
+                    </a>
+                </div>
+                <div class="hidden sm:flex sm:items-center sm:space-x-4">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 px-3 py-2">Главная</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-blue-600 px-3 py-2">Панель</a>
+                    <a href="view-data.html" class="text-blue-600 px-3 py-2">Данные</a>
+                    <button id="logoutBtn" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">
+                        Выйти
+                    </button>
+                </div>
+                <button data-collapse-toggle="mobile-menu" class="sm:hidden p-2">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div class="sm:hidden hidden" id="mobile-menu">
+                <a href="index.html" class="block px-3 py-2">Главная</a>
+                <a href="dashboard.html" class="block px-3 py-2">Панель</a>
+                <a href="view-data.html" class="block px-3 py-2 text-blue-600">Данные</a>
+                <button id="logoutBtnMobile" class="block px-3 py-2 text-red-600">Выйти</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+        <h1 class="text-2xl font-bold text-gray-900 mb-2">Просмотр данных</h1>
+        <p class="text-gray-600 mb-6">Заявки пользователей</p>
+
+        <!-- Фильтры -->
+        <div class="bg-white p-4 rounded-lg shadow mb-6">
+            <div class="flex flex-wrap gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Статус</label>
+                    <select id="filterStatus" onchange="filterData()" class="px-3 py-2 border rounded-lg">
+                        <option value="all">Все</option>
+                        <option value="open">Открыто</option>
+                        <option value="in-progress">В работе</option>
+                        <option value="resolved">Решено</option>
+                        <option value="closed">Закрыто</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Приоритет</label>
+                    <select id="filterPriority" onchange="filterData()" class="px-3 py-2 border rounded-lg">
+                        <option value="all">Все</option>
+                        <option value="low">Низкий</option>
+                        <option value="medium">Средний</option>
+                        <option value="high">Высокий</option>
+                    </select>
+                </div>
+                <div class="flex-1">
+                    <label class="block text-sm font-medium mb-2">Поиск</label>
+                    <input type="text" id="searchInput" oninput="filterData()" 
+                           placeholder="Поиск по названию или описанию..." class="w-full px-3 py-2 border rounded-lg">
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточки данных -->
+        <div id="dataContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Загрузка через JS -->
+        </div>
+
+        <!-- Пагинация -->
+        <div class="flex justify-center items-center space-x-4 mt-6">
+            <button id="prevBtn" onclick="changePage(-1)" disabled class="px-4 py-2 border rounded-lg bg-gray-100 text-gray-400">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <span id="pageInfo" class="text-sm">Страница 1 из 1</span>
+            <button id="nextBtn" onclick="changePage(1)" disabled class="px-4 py-2 border rounded-lg bg-gray-100 text-gray-400">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Статистика -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-4 rounded-lg shadow">
+                <div class="flex items-center">
+                    <i class="fas fa-database text-blue-600 text-2xl mr-4"></i>
+                    <div>
+                        <div id="totalCount" class="text-2xl font-bold">0</div>
+                        <div class="text-gray-600">Всего записей</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow">
+                <div class="flex items-center">
+                    <i class="fas fa-clock text-yellow-600 text-2xl mr-4"></i>
+                    <div>
+                        <div id="openCount" class="text-2xl font-bold">0</div>
+                        <div class="text-gray-600">Открыто</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow">
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle text-green-600 text-2xl mr-4"></i>
+                    <div>
+                        <div id="resolvedCount" class="text-2xl font-bold">0</div>
+                        <div class="text-gray-600">Решено</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+    
+    <script type="module">
+        import { auth, db } from './firebase-app.js';
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+        import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+        // Проверка авторизации
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+        });
+
+        let allTickets = [];
+        let filteredTickets = [];
+        let currentPage = 1;
+        const itemsPerPage = 6;
+
+        async function loadData() {
+            try {
+                const ticketsSnapshot = await getDocs(collection(db, 'tickets'));
+                allTickets = [];
+                ticketsSnapshot.forEach(doc => {
+                    allTickets.push({ id: doc.id, ...doc.data() });
+                });
+
+                // Сортировка по дате
+                allTickets.sort((a, b) => {
+                    const dateA = a.createdAt ? new Date(a.createdAt) : new Date(0);
+                    const dateB = b.createdAt ? new Date(b.createdAt) : new Date(0);
+                    return dateB - dateA;
+                });
+
+                filterData();
+            } catch (error) {
+                console.error('Ошибка загрузки данных:', error);
+            }
+        }
+
+        function filterData() {
+            const statusFilter = document.getElementById('filterStatus').value;
+            const priorityFilter = document.getElementById('filterPriority').value;
+            const search = document.getElementById('searchInput').value.toLowerCase();
+
+            filteredTickets = allTickets.filter(ticket => {
+                // Фильтр по статусу
+                if (statusFilter !== 'all' && ticket.status !== statusFilter) {
+                    return false;
+                }
+                
+                // Фильтр по приоритету
+                if (priorityFilter !== 'all' && ticket.priority !== priorityFilter) {
+                    return false;
+                }
+                
+                // Поиск
+                if (search && !ticket.title.toLowerCase().includes(search) && 
+                    !(ticket.description || '').toLowerCase().includes(search)) {
+                    return false;
+                }
+                
+                return true;
+            });
+
+            currentPage = 1;
+            renderData();
+            updateStats();
+        }
+
+        function renderData() {
+            const container = document.getElementById('dataContainer');
+            const totalPages = Math.ceil(filteredTickets.length / itemsPerPage);
+            const start = (currentPage - 1) * itemsPerPage;
+            const pageData = filteredTickets.slice(start, start + itemsPerPage);
+
+            if (pageData.length === 0) {
+                container.innerHTML = '<div class="col-span-full text-center py-8 text-gray-500">Нет данных</div>';
+            } else {
+                container.innerHTML = pageData.map(ticket => `
+                    <div class="bg-white rounded-lg shadow p-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-semibold truncate">${ticket.title || 'Без названия'}</h3>
+                            <span class="px-2 py-1 text-xs rounded ${getStatusClass(ticket.status)}">
+                                ${getStatusText(ticket.status)}
+                            </span>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-sm text-gray-600 mb-2">${(ticket.description || 'Нет описания').substring(0, 100)}...</p>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">ID:</span>
+                                <span class="font-mono">${ticket.id.substring(0, 8)}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Приоритет:</span>
+                                <span class="px-2 py-1 text-xs rounded ${getPriorityClass(ticket.priority)}">
+                                    ${getPriorityText(ticket.priority)}
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Дата:</span>
+                                <span>${formatDate(ticket.createdAt)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Пагинация
+            document.getElementById('pageInfo').textContent = `Страница ${currentPage} из ${totalPages || 1}`;
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages || totalPages === 0;
+            
+            // Обновляем кнопки
+            document.getElementById('prevBtn').className = 
+                currentPage === 1 ? 
+                'px-4 py-2 border rounded-lg bg-gray-100 text-gray-400' :
+                'px-4 py-2 border rounded-lg hover:bg-gray-50';
+            
+            document.getElementById('nextBtn').className = 
+                currentPage === totalPages || totalPages === 0 ?
+                'px-4 py-2 border rounded-lg bg-gray-100 text-gray-400' :
+                'px-4 py-2 border rounded-lg hover:bg-gray-50';
+        }
+
+        function getStatusClass(status) {
+            const classes = {
+                'open': 'bg-blue-100 text-blue-800',
+                'in-progress': 'bg-yellow-100 text-yellow-800',
+                'resolved': 'bg-green-100 text-green-800',
+                'closed': 'bg-gray-100 text-gray-800'
+            };
+            return classes[status] || 'bg-gray-100 text-gray-800';
+        }
+
+        function getStatusText(status) {
+            const texts = {
+                'open': 'Открыта',
+                'in-progress': 'В работе',
+                'resolved': 'Решена',
+                'closed': 'Закрыта'
+            };
+            return texts[status] || status;
+        }
+
+        function getPriorityClass(priority) {
+            const classes = {
+                'low': 'bg-green-100 text-green-800',
+                'medium': 'bg-yellow-100 text-yellow-800',
+                'high': 'bg-red-100 text-red-800'
+            };
+            return classes[priority] || 'bg-gray-100 text-gray-800';
+        }
+
+        function getPriorityText(priority) {
+            const texts = {
+                'low': 'Низкий',
+                'medium': 'Средний',
+                'high': 'Высокий'
+            };
+            return texts[priority] || priority;
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ru-RU');
+        }
+
+        function updateStats() {
+            document.getElementById('totalCount').textContent = allTickets.length;
+            document.getElementById('openCount').textContent = allTickets.filter(t => t.status === 'open').length;
+            document.getElementById('resolvedCount').textContent = allTickets.filter(t => t.status === 'resolved').length;
+        }
+
+        function changePage(direction) {
+            const totalPages = Math.ceil(filteredTickets.length / itemsPerPage);
+            
+            currentPage += direction;
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            
+            renderData();
+        }
+
+        function logout() {
+            signOut(auth).then(() => {
+                window.location.href = 'login.html';
+            });
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+            document.getElementById('logoutBtnMobile').addEventListener('click', logout);
+        });
+
+        // Экспорт функций
+        window.changePage = changePage;
+        window.filterData = filterData;
+    </script>
+</body>
+</html>

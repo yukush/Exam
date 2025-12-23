@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Desk | Главная</title>
+    <meta name="description" content="Главная. Service Desk. Мы важные люди из IT и занимаемся IT-бизнесом.">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Навигация -->
+    <nav class="bg-white shadow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <span class="font-bold text-gray-900">Service Desk</span>
+                    </a>
+                </div>
+                
+                <div class="hidden sm:flex sm:items-center sm:space-x-4">
+                    <a href="index.html" class="text-blue-600 px-3 py-2 font-medium">Главная</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Панель</a>
+                    <a href="view-data.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Данные</a>
+                    <div id="authButtons">
+                        <!-- Заполняется через JavaScript -->
+                    </div>
+                </div>
+
+                <button data-collapse-toggle="mobile-menu" class="sm:hidden p-2">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Мобильное меню -->
+            <div class="sm:hidden hidden" id="mobile-menu">
+                <a href="index.html" class="block px-3 py-2 text-blue-600">Главная</a>
+                <a href="dashboard.html" class="block px-3 py-2">Панель</a>
+                <a href="view-data.html" class="block px-3 py-2">Данные</a>
+                <div id="mobileAuthButtons" class="px-3 py-2">
+                    <!-- Заполняется через JavaScript -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой -->
+    <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl font-bold mb-4" id="welcomeMessage">IT-отдел Service Desk</h1>
+            <p class="text-xl mb-8">Управление IT-заявками и оборудованием</p>
+            <a href="dashboard.html" class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100">
+                Начать работу
+            </a>
+        </div>
+    </div>
+
+    <!-- Статистика -->
+    <div class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-blue-50 rounded-lg">
+                    <i class="fas fa-ticket-alt text-4xl text-blue-600 mb-4"></i>
+                    <div class="text-3xl font-bold text-gray-900" id="ticketsCount">0</div>
+                    <div class="text-gray-600">Заявки</div>
+                </div>
+                <div class="text-center p-6 bg-green-50 rounded-lg">
+                    <i class="fas fa-desktop text-4xl text-green-600 mb-4"></i>
+                    <div class="text-3xl font-bold text-gray-900" id="equipmentCount">0</div>
+                    <div class="text-gray-600">Оборудование</div>
+                </div>
+                <div class="text-center p-6 bg-purple-50 rounded-lg">
+                    <i class="fas fa-users text-4xl text-purple-600 mb-4"></i>
+                    <div class="text-3xl font-bold text-gray-900" id="usersCount">0</div>
+                    <div class="text-gray-600">Пользователи</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Особенности -->
+    <div class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-8">Чем мы вообще занимаемся?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <i class="fas fa-plus-circle text-blue-600 text-2xl mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">CRUD операции</h3>
+                    <p>Создание, чтение, обновление, удаление данных о заявках пользователей</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <i class="fas fa-filter text-green-600 text-2xl mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">Фильтрация</h3>
+                    <p>Поиск и сортировка данных о заявках пользователей</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 ООО "Service Desk. Все права защищены."</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+    
+    <!-- Firebase -->
+    <script type="module">
+        import { auth, db } from './firebase-app.js';
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+        import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+        // Проверка авторизации
+        onAuthStateChanged(auth, async (user) => {
+            updateAuthButtons(user);
+            
+            if (user) {
+                // Приветствие
+                try {
+                    const userDoc = await getDocs(collection(db, 'users'));
+                    userDoc.forEach(doc => {
+                        if (doc.id === user.uid) {
+                            const userData = doc.data();
+                            document.getElementById('welcomeMessage').textContent = 
+                                `Добро пожаловать, ${userData.name || user.email}!`;
+                        }
+                    });
+                } catch (error) {
+                    console.error('Ошибка загрузки данных пользователя:', error);
+                }
+            }
+            
+            // Статистика
+            await loadStats();
+        });
+
+        function updateAuthButtons(user) {
+            const authButtons = document.getElementById('authButtons');
+            const mobileAuthButtons = document.getElementById('mobileAuthButtons');
+            
+            if (user) {
+                // Пользователь авторизован
+                authButtons.innerHTML = `
+                    <button onclick="logout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">
+                        Выйти
+                    </button>
+                `;
+                
+                mobileAuthButtons.innerHTML = `
+                    <button onclick="logout()" class="w-full text-left text-red-600 hover:text-red-800">
+                        Выйти
+                    </button>
+                `;
+            } else {
+                // Пользователь не авторизован
+                authButtons.innerHTML = `
+                    <a href="login.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                        Войти
+                    </a>
+                `;
+                
+                mobileAuthButtons.innerHTML = `
+                    <a href="login.html" class="block text-blue-600 hover:text-blue-800">
+                        Войти
+                    </a>
+                `;
+            }
+        }
+
+        async function loadStats() {
+            try {
+                // Заявки
+                const ticketsSnapshot = await getDocs(collection(db, 'tickets'));
+                document.getElementById('ticketsCount').textContent = ticketsSnapshot.size;
+                
+                // Оборудование
+                const equipmentSnapshot = await getDocs(collection(db, 'equipment'));
+                document.getElementById('equipmentCount').textContent = equipmentSnapshot.size;
+                
+                // Пользователи
+                const usersSnapshot = await getDocs(collection(db, 'users'));
+                document.getElementById('usersCount').textContent = usersSnapshot.size;
+                
+            } catch (error) {
+                console.error('Ошибка загрузки статистики:', error);
+            }
+        }
+
+        async function logout() {
+            try {
+                await signOut(auth);
+                window.location.reload(); // Обновляем страницу
+            } catch (error) {
+                console.error('Ошибка выхода:', error);
+            }
+        }
+
+        // Экспорт функций
+        window.logout = logout;
+    </script>
+</body>
+</html>
